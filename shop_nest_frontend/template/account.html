@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account · ShopNest</title>
+  <link rel="stylesheet" href="{% static 'css/shop.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="/">ShopNest</a>
+      <span style="flex:1"></span>
+      <nav class="nav">
+        <a href="/">Shop</a>
+        <a href="/cart/">Cart</a>
+        <a href="#" id="nav-logout">Log out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="account">
+    <section class="panel">
+      <div class="profile-head">
+        <div class="avatar" id="avatar">?</div>
+        <div>
+          <div id="hello" style="font-weight:700;font-size:1.2rem">Loading…</div>
+          <div class="sub" id="email" style="color:var(--muted)"></div>
+          <span class="role" id="role"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Profile details</h2>
+      <form id="profile" novalidate>
+        <label>Email
+          <input id="p-email" disabled>
+        </label>
+        <label>Username
+          <input name="username" id="p-username" autocomplete="username">
+        </label>
+        <div class="error" data-error="username"></div>
+        <label>Phone
+          <input name="phone" id="p-phone" type="tel" autocomplete="tel">
+        </label>
+        <div class="error" data-error="phone"></div>
+        <div class="form-error"></div>
+        <div class="ok" id="profile-ok"></div>
+        <button class="btn-primary" type="submit">Save changes</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Change password</h2>
+      <form id="password" novalidate>
+        <label>Current password
+          <input type="password" name="old_password" autocomplete="current-password">
+        </label>
+        <div class="error" data-error="old_password"></div>
+        <label>New password
+          <input type="password" name="new_password" autocomplete="new-password">
+        </label>
+        <div class="error" data-error="new_password"></div>
+        <div class="form-error"></div>
+        <div class="ok" id="password-ok"></div>
+        <button class="btn-primary" type="submit">Update password</button>
+      </form>
+    </section>
+
+    <button class="btn-danger" id="logout">Log out</button>
+  </main>
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function fill(me) {
+      $("hello").textContent = `Hi, ${me.username}`;
+      $("email").textContent = me.email;
+      $("role").textContent = me.role;
+      $("avatar").textContent = (me.username || me.email || "?")[0].toUpperCase();
+      $("p-email").value = me.email;
+      $("p-username").value = me.username;
+      $("p-phone").value = me.phone || "";
+    }
+
+    async function load() {
+      if (!tokens.access) { location.href = "/login/?next=/account/"; return; }
+      try {
+        fill(await api("/auth/me/"));
+      } catch {
+        tokens.clear();
+        location.href = "/login/?next=/account/";
+      }
+    }
+
+    // save username / phone
+    const profile = $("profile");
+    profile.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("profile-ok").textContent = "";
+      const btn = profile.querySelector("button");
+      btn.disabled = true;
+      try {
+        const me = await api("/auth/me/", {
+          method: "PATCH",
+          body: { username: $("p-username").value.trim(), phone: $("p-phone").value.trim() },
+        });
+        fill(me);
+        showErrors(profile, { data: {} });
+        $("profile-ok").textContent = "Profile updated.";
+      } catch (err) {
+        showErrors(profile, err);
+      }
+      btn.disabled = false;
+    });
+
+    // change password
+    const pw = $("password");
+    pw.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("password-ok").textContent = "";
+      const btn = pw.querySelector("button");
+      btn.disabled = true;
+      try {
+        await api("/auth/change-password/", {
+          method: "POST",
+          body: { old_password: pw.old_password.value, new_password: pw.new_password.value },
+        });
+        showErrors(pw, { data: {} });
+        pw.reset();
+        $("password-ok").textContent = "Password updated.";
+      } catch (err) {
+        showErrors(pw, err);
+      }
+      btn.disabled = false;
+    });
+
+    // log out (blacklist the refresh token, clear storage, go to login)
+    async function logout(e) {
+      if (e) e.preventDefault();
+      try {
+        await api("/auth/logout/", { method: "POST", body: { refresh: tokens.refresh } });
+      } catch {}
+      tokens.clear();
+      location.href = "/login/";
+    }
+    $("logout").onclick = logout;
+    $("nav-logout").onclick = logout;
+
+    load();
+  </script>
+</body>
+</html>

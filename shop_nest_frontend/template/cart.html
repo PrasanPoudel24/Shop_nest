@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart · ShopNest</title>
+  <link rel="stylesheet" href="{% static 'css/shop.css' %}?v=5">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="/">ShopNest</a>
+      <span style="flex:1"></span>
+      <nav class="nav">
+        <a href="/">Shop</a>
+        <a href="/account/">My account</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="cart-wrap" id="cart">
+    <h1>Your cart</h1>
+    <p>Loading...</p>
+  </div>
+  <div class="toast" id="toast"></div>
+  <dialog class="clear-confirm" id="clear-confirm"
+          aria-labelledby="clear-confirm-title" aria-describedby="clear-confirm-message">
+    <h2 id="clear-confirm-title">Clear your cart?</h2>
+    <p id="clear-confirm-message">This will remove all items from your cart.</p>
+    <div class="clear-confirm-actions">
+      <button class="confirm-cancel" id="cancel-clear" type="button">Keep cart</button>
+      <button class="btn-danger" id="confirm-clear" type="button">Clear cart</button>
+    </div>
+  </dialog>
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/cart.js' %}"></script>
+</body>
+</html>

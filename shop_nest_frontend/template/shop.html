@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopNest</title>
+  <link rel="stylesheet" href="{% static 'css/shop.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="/">ShopNest</a>
+      <input class="search" id="search" type="search" placeholder="Search products...">
+      <nav class="nav" id="nav"></nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <aside class="filters">
+      <h3>Filters</h3>
+
+      <label>Category
+        <select id="category"><option value="">All categories</option></select>
+      </label>
+
+      <label>Price range
+        <div class="row">
+          <input type="number" id="min_price" placeholder="Min" min="0">
+          <input type="number" id="max_price" placeholder="Max" min="0">
+        </div>
+      </label>
+
+      <label>Sort by
+        <select id="ordering">
+          <option value="-created_at">Newest</option>
+          <option value="price">Price: low to high</option>
+          <option value="-price">Price: high to low</option>
+        </select>
+      </label>
+
+      <label class="check"><input type="checkbox" id="in_stock"> In stock only</label>
+
+      <button class="btn-clear" id="clear">Clear filters</button>
+    </aside>
+
+    <main>
+      <p class="meta" id="meta">Loading...</p>
+      <div class="grid" id="grid"></div>
+      <div class="pager" id="pager"></div>
+    </main>
+  </div>
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/shop.js' %}"></script>
+</body>
+</html>

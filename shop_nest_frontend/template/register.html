@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up · ShopNest</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+</head>
+<body>
+  <div class="card">
+    <h1>Create account</h1>
+    <p class="sub">Start shopping in a minute</p>
+
+    <form id="form" novalidate>
+      <label>Username
+        <input name="username" required autocomplete="username">
+      </label>
+      <div class="error" data-error="username"></div>
+
+      <label>Email
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+      <div class="error" data-error="email"></div>
+
+      <label>Phone
+        <input type="tel" name="phone" autocomplete="tel">
+      </label>
+      <div class="error" data-error="phone"></div>
+
+      <label>Password
+        <input type="password" name="password" required autocomplete="new-password">
+      </label>
+      <div class="error" data-error="password"></div>
+
+      <div class="form-error"></div>
+      <button type="submit">Sign up</button>
+    </form>
+
+    <p class="alt">Already registered? <a href="/login/">Log in</a></p>
+  </div>
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script>
+    const form = document.getElementById("form");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector("button");
+      btn.disabled = true;
+
+      const email = form.email.value.trim().toLowerCase();
+      const password = form.password.value;
+
+      try {
+        await api("/auth/register/", {
+          method: "POST",
+          auth: false,
+          body: {
+            email,
+            username: form.username.value.trim(),
+            phone: form.phone.value.trim(),
+            password,
+          },
+        });
+        const data = await api("/auth/login/", {
+          method: "POST",
+          auth: false,
+          body: { email, password },
+        });
+        tokens.set(data);
+        location.href = "/";
+      } catch (err) {
+        showErrors(form, err);
+      }
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · ShopNest</title>
+  <link rel="stylesheet" href="{% static 'css/shop.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="/">ShopNest</a>
+      <span style="flex:1"></span>
+      <nav class="nav">
+        <a href="/cart/">Cart</a>
+        <a href="/orders/">Orders</a>
+        <a href="/account/">My account</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="cart-wrap">
+    <h1>Checkout</h1>
+
+    <form class="panel" id="form" novalidate>
+      <h2>Delivery details</h2>
+      <label>Full name <input name="full_name" id="full_name" autocomplete="name"></label>
+      <div class="error" data-error="full_name"></div>
+      <label>Phone <input name="phone" id="phone" type="tel" autocomplete="tel"></label>
+      <div class="error" data-error="phone"></div>
+      <label>Address <input name="address" autocomplete="street-address" placeholder="Street, ward, landmark"></label>
+      <div class="error" data-error="address"></div>
+      <label>City <input name="city" autocomplete="address-level2"></label>
+      <div class="error" data-error="city"></div>
+
+      <h2 style="margin-top:1.4rem">Payment</h2>
+      <label class="check"><input type="radio" name="payment_method" value="cod" checked> Cash on delivery</label>
+      <div class="error" data-error="payment_method"></div>
+
+      <div class="form-error"></div>
+      <button class="btn-primary" type="submit" id="place">Place order</button>
+    </form>
+
+    <aside class="summary" id="summary"><p>Loading...</p></aside>
+  </div>
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/checkout.js' %}"></script>
+</body>
+</html>

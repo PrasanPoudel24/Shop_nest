@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · ShopNest</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+</head>
+<body>
+  <div class="card">
+    <h1>Welcome</h1>
+    <p class="sub">Log in to your ShopNest account</p>
+
+    <form id="form" novalidate>
+      <label>Email
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+      <div class="error" data-error="email"></div>
+
+      <label>Password
+        <input type="password" name="password" required autocomplete="current-password">
+      </label>
+      <div class="error" data-error="password"></div>
+
+      <div class="form-error"></div>
+      <button type="submit">Log in</button>
+    </form>
+
+    <p class="alt">New here? <a href="/register/">Create an account</a></p>
+  </div>
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script>
+    function goNext() {
+      const next = new URLSearchParams(location.search).get("next");
+      // only allow local paths, never another website
+      location.href = next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+    }
+
+    if (tokens.access) goNext();
+
+    const form = document.getElementById("form");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector("button");
+      btn.disabled = true;
+      try {
+        const data = await api("/auth/login/", {
+          method: "POST",
+          auth: false,
+          body: {
+            email: form.email.value.trim().toLowerCase(),
+            password: form.password.value,
+          },
+        });
+        tokens.set(data);
+        goNext();
+      } catch (err) {
+        showErrors(form, err);
+      }
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>

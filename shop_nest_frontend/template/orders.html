@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My orders · ShopNest</title>
+  <link rel="stylesheet" href="{% static 'css/shop.css' %}?v=3">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="/">ShopNest</a>
+      <span style="flex:1"></span>
+      <nav class="nav">
+        <a href="/">Shop</a>
+        <a href="/cart/">Cart</a>
+        <a href="/account/">My account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="orders-wrap">
+    <div class="orders-heading">
+      <span class="orders-kicker">ORDER HISTORY</span>
+      <h1>My orders</h1>
+      <p>Review your purchases and keep track of each order.</p>
+    </div>
+    <div id="banner"></div>
+    <div class="orders-list" id="list"><p>Loading your orders...</p></div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <dialog class="clear-confirm" id="cancel-confirm"
+          aria-labelledby="cancel-confirm-title" aria-describedby="cancel-confirm-message">
+    <h2 id="cancel-confirm-title">Cancel this order?</h2>
+    <p id="cancel-confirm-message">Are you sure you want to cancel this pending order?</p>
+    <div class="clear-confirm-actions">
+      <button class="confirm-cancel" id="keep-order" type="button">Keep order</button>
+      <button class="btn-danger" id="confirm-cancel-order" type="button">Cancel order</button>
+    </div>
+  </dialog>
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/orders.js' %}"></script>
+</body>
+</html>

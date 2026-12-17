@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product · ShopNest</title>
+  <link rel="stylesheet" href="{% static 'css/shop.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="/">ShopNest</a>
+      <span style="flex:1"></span>
+      <nav class="nav" id="nav"></nav>
+    </div>
+  </header>
+
+  <div class="crumbs" id="crumbs"></div>
+  <div id="content" class="detail"><p>Loading...</p></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/product.js' %}"></script>
+</body>
+</html>
